@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Personal Finance Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <h1>Ledger</h1>
+  <p class="tagline">A running account of where your money goes.</p>
+</header>
+
+<main>
+
+  <section class="balance-strip" id="balanceStrip">
+    <div class="figure">
+      <span class="label">Total balance</span>
+      <span class="amount" id="totalBalance">—</span>
+    </div>
+    <div class="figure">
+      <span class="label">Income this month</span>
+      <span class="amount positive" id="monthIncome">—</span>
+    </div>
+    <div class="figure">
+      <span class="label">Spent this month</span>
+      <span class="amount negative" id="monthExpenses">—</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="two-col">
+    <div class="panel">
+      <h2>Where it went this month</h2>
+      <canvas id="categoryChart" height="260"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Six-month trend</h2>
+      <canvas id="trendChart" height="260"></canvas>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="panel">
+    <h2>Suggestions</h2>
+    <ul class="suggestions" id="suggestionsList">
+      <li class="empty">Add a few transactions to see suggestions here.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section class="panel">
+    <h2>Add a transaction</h2>
+    <form id="txnForm" class="txn-form">
+      <label>
+        Date
+        <input type="date" id="fDate" required>
+      </label>
+      <label class="grow">
+        Description
+        <input type="text" id="fDescription" placeholder="e.g. Swiggy dinner" required>
+      </label>
+      <label>
+        Amount
+        <input type="number" id="fAmount" step="0.01" placeholder="-450 or 30000" required>
+      </label>
+      <label>
+        Category <span class="hint">(optional — auto-detected if left blank)</span>
+        <input type="text" id="fCategory" placeholder="Auto">
+      </label>
+      <button type="submit">Add entry</button>
+    </form>
+    <p class="hint">Use a negative amount for money out, positive for money in.</p>
+  </section>
+
+  <hr>
+
+  <section class="panel">
+    <h2>Recent entries</h2>
+    <table class="ledger-table">
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th><th></th></tr>
+      </thead>
+      <tbody id="txnBody">
+        <tr><td colspan="5" class="empty">No entries yet.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>Runs entirely on your own FastAPI backend — see README.md.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
